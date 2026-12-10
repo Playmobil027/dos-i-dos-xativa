@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dos i Dos a la brasa · Asador en Xàtiva · Reserva mesa</title>
+<meta name="description" content="Asador en el centro de Xàtiva: carnes, pescados y burgers a la brasa en Carrer Botigues 2. 4,7 en Google con 431 reseñas. Reserva por teléfono o WhatsApp.">
+<meta name="theme-color" content="#2B86C0">
+<style>
+:root{
+  --pizarra:#16151A; --pizarra2:#25262C; --plato:#2B86C0; --plato-h:#1B5F8C; --sal:#ECE7DD; --sal2:#DDD6C8;
+  --brasa:#D98A3D; --ascua:#C2452B; --neon:#5FE6D8; --wa:#1F9A4F;
+  --d:'Gasoek One',Impact,sans-serif; --t:'Outfit',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--t);font-weight:400;font-size:17px;line-height:1.55;color:var(--sal);background:var(--pizarra);padding-bottom:68px;overflow-x:hidden}
+img{display:block;max-width:100%}
+main{overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:.95;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--neon);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:.7em 1.5em;font:600 1.02rem var(--t);text-decoration:none;border:3px solid var(--pizarra);background:var(--pizarra);color:var(--sal);border-radius:999px 999px 999px 8px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.brasa{background:var(--brasa);color:var(--pizarra);border-color:var(--brasa)}
+.btn.linea{background:transparent;color:inherit;border-color:currentColor}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.edit{border-bottom:0}
+body.ver-editables .edit{background:#ffe14d;color:#16151A;outline:2px dashed #b3261e;outline-offset:2px;border-radius:2px}
+
+/* marcas de brasa */
+.marcas{background:repeating-linear-gradient(112deg,var(--brasa) 0 26px,#a8631f 26px 40px)}
+
+/* cabecera */
+header{position:absolute;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px 5vw;color:var(--pizarra)}
+.logo{font-family:var(--d);font-size:1.25rem;text-decoration:none;line-height:1;letter-spacing:-.01em}
+.logo small{font-family:var(--t);font-weight:600;font-size:.62rem;display:block;letter-spacing:.02em;margin-top:2px}
+header nav{display:none}
+header .btn{margin-left:auto;min-height:44px;padding:.4em 1.1em;font-size:.95rem}
+
+/* hero */
+.hero{position:relative;background:var(--plato);color:var(--pizarra);padding:96px 5vw 0;overflow:hidden;min-height:100svh;display:flex;flex-direction:column}
+.hero h1{font-size:clamp(4.6rem,27vw,12rem);line-height:.84;margin-left:-.04em}
+.hero h1 span{display:block}
+.hero h1 .l1{display:flex;align-items:flex-end;gap:.12em}
+.hero h1 .i{font-size:.4em;line-height:1;margin-bottom:.02em}
+.placa{display:inline-block;width:fit-content;margin-top:16px;transform:rotate(-3deg);position:relative;z-index:3;background:var(--pizarra);color:var(--neon);padding:.5em 1em .55em;border-radius:6px 22px 6px 22px;font-family:var(--d);font-size:1.3rem;line-height:1;text-shadow:0 0 6px var(--neon),0 0 18px rgba(95,230,216,.75);border:2px solid #0a0a0d}
+.hero p.lema{max-width:21em;font-weight:600;font-size:1.08rem;margin-top:16px;position:relative;z-index:3}
+.hero .acc{display:flex;gap:8px;margin-top:16px;position:relative;z-index:3}
+.hero .acc .btn{padding:.6em 1.15em;font-size:.98rem}
+.estado{display:inline-block;margin-top:14px;font-weight:600;font-size:.95rem;position:relative;z-index:3}
+.estado::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#888;margin-right:.5em;vertical-align:baseline}
+.estado.abierto::before{background:#12b64a;box-shadow:0 0 0 4px rgba(18,182,74,.25)}
+.estado.cerrado::before{background:var(--ascua)}
+.plato-hero{position:relative;width:min(100vw,720px);aspect-ratio:1;margin:8px 0 -30vw auto;transform:translateX(22%) rotate(-8deg);flex:none}
+.plato{border-radius:50%;overflow:hidden;background:var(--pizarra2);border:clamp(10px,2.6vw,22px) solid var(--sal);box-shadow:0 0 0 4px var(--pizarra)}
+.plato img{width:100%;height:100%;object-fit:cover}
+.plato-hero .plato{width:100%;height:100%}
+
+/* banda de confianza */
+.banda{color:var(--pizarra);padding:46px 5vw 40px;position:relative;z-index:2;display:grid;gap:6px;align-content:center;padding-top:calc(30vw + 30px)}
+.banda b{font-family:var(--d);font-weight:400;font-size:clamp(3.2rem,14vw,6rem);line-height:.9;background:var(--sal);padding:.04em .22em .1em;display:inline-block;width:fit-content;transform:rotate(-1.5deg)}
+.banda span{font-weight:700;font-size:1.1rem;background:var(--pizarra);color:var(--sal);padding:.2em .7em;width:fit-content;transform:rotate(-1.5deg);margin-left:.8em}
+.banda small{display:block;font-weight:600;font-size:.95rem;margin-top:10px;max-width:24em}
+
+/* manifiesto */
+.manifiesto{padding:72px 5vw 70px;display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+.manifiesto>*{min-width:0}
+.manifiesto h2{font-size:clamp(1.8rem,7.4vw,5rem);max-width:12em}
+.manifiesto .tx{max-width:30em}
+.manifiesto .tx p+p{margin-top:1em}
+.manifiesto .tx p:first-child{font-size:1.25rem;font-weight:300;line-height:1.45}
+.manifiesto .foto{width:78%;margin-left:auto;margin-right:-5vw;aspect-ratio:4/3;clip-path:polygon(0 4%,8% 0,100% 2%,97% 100%,6% 96%);background:#000}
+.manifiesto .foto img{width:100%;height:100%;object-fit:cover}
+
+/* carta */
+.carta{background:var(--sal);color:var(--pizarra);padding:70px 5vw 90px}
+.carta>h2{font-size:clamp(3rem,15vw,7rem)}
+.carta>p.sub{max-width:28em;margin-top:14px;font-weight:300;font-size:1.1rem}
+.pizarra{position:relative;background:var(--pizarra);color:var(--sal);margin-top:90px;padding:150px 6vw 40px;clip-path:polygon(0 1.5%,6% 0,34% 1%,100% 0,99% 55%,100% 100%,62% 99%,30% 100%,1% 98.5%,0 60%)}
+.pizarra:nth-of-type(odd){transform:rotate(-.6deg)}
+.pizarra:nth-of-type(even){transform:rotate(.6deg)}
+.pizarra .plato{position:absolute;width:min(56vw,270px);aspect-ratio:1;top:-70px;right:4vw;transform:rotate(9deg)}
+.pizarra:nth-of-type(even) .plato{right:auto;left:4vw;transform:rotate(-9deg)}
+.pizarra .plato.sm{width:min(30vw,150px);top:auto;bottom:-22px;right:auto;left:5vw;transform:rotate(-6deg);border-width:8px}
+.pizarra:nth-of-type(even) .plato.sm{left:auto;right:5vw}
+.pizarra h3{font-size:clamp(2rem,8.4vw,3.4rem);color:var(--brasa);margin-bottom:22px;max-width:6em}
+.pizarra:nth-of-type(even) h3{text-align:right;margin-left:auto}
+.pizarra ul{list-style:none;display:grid;gap:18px}
+.pizarra li{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline}
+.pizarra li strong{font-weight:700;font-size:1.12rem;border-bottom:2px dotted rgba(236,231,221,.35);padding-bottom:2px}
+.pizarra li em{font-style:normal;font-family:var(--d);color:var(--neon);font-size:1.15rem}
+.pizarra li span{grid-column:1/-1;font-weight:300;font-size:.95rem;opacity:.82}
+.pizarra .pie{margin-top:22px;font-size:.88rem;font-weight:300;opacity:.7}
+.estrella{background:var(--ascua);color:var(--sal)}
+.estrella{padding-bottom:120px}
+.estrella h3{color:var(--pizarra)}
+.estrella li em{color:var(--sal);background:var(--pizarra);padding:0 .35em;border-radius:4px}
+.nota-carta{margin-top:56px;font-size:.95rem;max-width:30em}
+
+/* reservar */
+.reservar{background:var(--plato);color:var(--pizarra);padding:70px 5vw 76px}
+.reservar h2{font-size:clamp(2.6rem,12vw,5.4rem);max-width:7em}
+.pasos{list-style:none;margin-top:36px;display:grid;gap:18px;counter-reset:p}
+.pasos li{counter-increment:p;position:relative;padding:18px 18px 18px 74px;background:var(--sal);border-radius:10px 40px 10px 40px;min-height:76px}
+.pasos li::before{content:counter(p);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:var(--pizarra);color:var(--neon);font-family:var(--d);display:grid;place-items:center;font-size:1.25rem}
+.pasos li:nth-child(2){margin-left:6vw}
+.pasos li:nth-child(3){margin-left:12vw}
+.pasos b{display:block;font-weight:700;font-size:1.08rem}
+.reservar .acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+
+/* reseñas */
+.resenas{padding:80px 5vw 70px}
+.resenas h2{font-size:clamp(2.2rem,10vw,4.4rem);max-width:9em}
+.resenas .tira{margin-top:34px;display:grid;gap:28px}
+.res{border-left:6px solid var(--brasa);padding:2px 0 2px 18px}
+.res:nth-child(2){margin-left:7vw;border-color:var(--plato)}
+.res:nth-child(3){border-color:var(--neon)}
+.res q{font-size:clamp(1.25rem,5vw,1.7rem);font-weight:300;line-height:1.3;quotes:"«" "»"}
+.res .es{color:var(--brasa);letter-spacing:.12em;font-size:1.05rem}
+.res p{font-size:.88rem;opacity:.7;margin-top:6px}
+
+/* galería */
+.galeria{background:var(--pizarra2);padding:70px 5vw 80px;overflow:hidden}
+.galeria h2{font-size:clamp(2.2rem,10vw,4.4rem)}
+.mosaico{margin-top:30px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.mosaico figure{overflow:hidden;background:#000}
+.mosaico img{width:100%;height:100%;object-fit:cover;min-height:100%}
+.mosaico figure:nth-child(1){grid-column:1/5;grid-row:span 2;aspect-ratio:1;clip-path:polygon(0 3%,7% 0,100% 2%,98% 100%,0 97%)}
+.mosaico figure:nth-child(2){grid-column:5/7;aspect-ratio:3/4;clip-path:polygon(4% 0,100% 3%,96% 100%,0 96%)}
+.mosaico figure:nth-child(3){grid-column:5/7;aspect-ratio:3/4;clip-path:polygon(0 0,96% 4%,100% 100%,5% 97%)}
+.mosaico figure:nth-child(4){grid-column:1/4;aspect-ratio:4/3;clip-path:polygon(0 4%,95% 0,100% 96%,4% 100%)}
+.mosaico figure:nth-child(5){grid-column:4/7;aspect-ratio:4/3;clip-path:polygon(3% 0,100% 5%,97% 100%,0 95%)}
+.galeria .btn{margin-top:30px}
+
+/* horario */
+.donde{background:var(--sal);color:var(--pizarra);display:grid}
+.donde .tx{padding:70px 5vw 40px}
+.donde h2{font-size:clamp(2.4rem,11vw,5rem)}
+.donde address{font-style:normal;font-weight:600;font-size:1.2rem;margin-top:20px;line-height:1.35}
+.donde .tel{display:block;font-family:var(--d);font-size:clamp(2rem,9vw,3rem);text-decoration:none;margin-top:12px;color:var(--plato-h)}
+#horas{list-style:none;margin-top:26px;max-width:26em}
+#horas li{display:flex;justify-content:space-between;gap:14px;padding:9px 12px;border-bottom:2px dotted rgba(22,21,26,.3);font-size:1.02rem}
+#horas li.hoy{background:var(--pizarra);color:var(--sal);border-radius:8px;border-color:transparent;font-weight:700}
+#horas li.hoy::after{content:" · hoy";color:var(--neon);order:2}
+#horas li.hoy span:first-child::after{content:""}
+.donde .acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.mapa{min-height:340px;background:var(--sal2)}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(.3)}
+
+footer{background:var(--pizarra);padding:46px 5vw 40px;display:grid;gap:18px;font-size:.92rem}
+footer .logo{font-size:2rem;color:var(--sal)}
+footer .rr{display:flex;flex-wrap:wrap;gap:14px 22px}
+footer small{opacity:.65;max-width:34em}
+
+/* franja dueño */
+.dueno{background:#fff;color:#16151A;border-top:8px solid #b3261e;padding:44px 5vw 60px}
+.dueno .aviso{display:inline-block;background:#b3261e;color:#fff;font-weight:700;padding:.3em .8em;border-radius:4px;font-size:.9rem}
+.dueno h2{font-size:1.9rem;margin:16px 0 18px}
+.dueno ul{display:grid;gap:12px;padding-left:1.1em;max-width:44em}
+.dueno .btn{margin-top:24px}
+
+/* barra móvil */
+.barra{position:fixed;inset:auto 0 0 0;z-index:50;display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--pizarra);border-top:2px solid var(--brasa)}
+.barra a{min-height:50px}
+
+@media(min-width:860px){
+  body{padding-bottom:0;font-size:18px}
+  .barra{display:none}
+  header{padding:22px 4vw}
+  header nav{display:flex;gap:26px;margin-left:auto;margin-right:20px;font-weight:600}
+  header nav a{text-decoration:none}
+  header nav a:hover{text-decoration:underline}
+  header .btn{margin-left:0}
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:auto 1fr;padding:120px 4vw 0;min-height:min(100svh,880px)}
+  .hero h1{grid-column:1;font-size:clamp(9rem,17vw,17rem)}
+  .hero .tx2{grid-column:1;align-self:end;padding-bottom:70px}
+  .placa{font-size:1.9rem}
+  .plato-hero{grid-column:2;grid-row:1/3;align-self:end;width:min(52vw,820px);margin:0 -7vw -90px auto;transform:rotate(-8deg)}
+  .banda{padding:50px 4vw;grid-template-columns:auto 1fr;gap:10px 40px;align-items:center;padding-top:50px}
+  .banda b{font-size:6.5rem}
+  .banda span{grid-column:1;margin-left:0}
+  .banda small{grid-column:2;grid-row:1/3;margin:0;font-size:1.15rem}
+  .manifiesto{grid-template-columns:1.1fr .9fr;gap:60px;padding:120px 4vw;align-items:start}
+  .manifiesto h2{grid-column:1/3;max-width:11em;font-size:clamp(3rem,6.4vw,6rem)}
+  .manifiesto .foto{width:112%;margin-right:0;aspect-ratio:1;margin-top:-40px}
+  .carta{padding:110px 4vw 130px}
+  .carta .grupo{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px;align-items:start}
+  .carta .grupo .pizarra:nth-child(2){margin-top:150px}
+  .pizarra{padding:200px 2.6vw 44px}
+  .pizarra.estrella{padding-bottom:140px}
+  .pizarra .plato{width:260px;top:-80px}
+  .reservar{padding:110px 4vw}
+  .pasos{grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+  .pasos li{margin-left:0!important;padding:24px 24px 24px 82px}
+  .pasos li:nth-child(2){margin-top:34px!important}
+  .pasos li:nth-child(3){margin-top:68px!important}
+  .resenas{padding:110px 4vw}
+  .resenas .tira{grid-template-columns:repeat(3,1fr);gap:50px}
+  .res:nth-child(2){margin-left:0;margin-top:46px}
+  .res:nth-child(3){margin-top:92px}
+  .galeria{padding:110px 4vw}
+  .mosaico{gap:16px;max-width:980px}
+  .donde{grid-template-columns:1fr 1fr}
+  .donde .tx{padding:110px 4vw}
+  .mapa,.mapa iframe{min-height:100%}
+  .dueno{padding-left:4vw;padding-right:4vw}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#mapa iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+</style>
+<link rel="preload" href="/fonts/GasoekOne-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Outfit-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top" aria-label="Dos i Dos a la brasa, inicio">Dos i Dos<small>a la brasa · Xàtiva</small></a>
+  <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#reservar">Reservar</a><a href="#opiniones">Opiniones</a><a href="#donde">Horario y dónde</a></nav>
+  <a class="btn" href="https://wa.me/34624071029?text=Hola%2C%20quer%C3%ADa%20reservar%20mesa%20en%20Dos%20i%20Dos%20a%20la%20brasa" >Reservar</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <h1 aria-label="Dos i Dos a la brasa"><span class="l1">Dos<span class="i">i</span></span><span>Dos</span></h1>
+  <div class="tx2">
+    <div class="placa" aria-hidden="true">a la brasa</div>
+    <p class="lema">Un pequeño asador en el corazón de Xàtiva. Carnes, pescados y burgers a la brasa.</p>
+    <div class="acc">
+      <a class="btn" href="https://wa.me/34624071029?text=Hola%2C%20quer%C3%ADa%20reservar%20mesa%20en%20Dos%20i%20Dos%20a%20la%20brasa">Reservar mesa</a>
+      <a class="btn linea" href="#carta">Ver la carta</a>
+    </div>
+    <p class="estado" id="estado-ahora" role="status">Comprobando horario…</p>
+  </div>
+  <div class="plato-hero"><div class="plato"><img src="img/chuleton.jpg" alt="Chuletón a la brasa cortado, con patatas, sobre plato azul" width="1200" height="1200" fetchpriority="high"></div></div>
+</section>
+
+<section class="banda marcas" aria-label="Valoración en Google">
+  <b>4,7</b>
+  <span>431 reseñas en Google</span>
+  <small>Cocina a la brasa y menú de temporada, en Carrer Botigues 2.</small>
+</section>
+
+<section class="manifiesto">
+  <h2>De hamburguesería a asador</h2>
+  <div class="tx">
+    <p>Dejamos atrás la época de hamburguesería para convertirnos en un pequeño asador en el centro de Xàtiva.</p>
+    <p>Burgers, carnes y pescados a la brasa, y un menú que cambia con la temporada. Todo llega a la mesa sobre pizarra o plato azul, para compartir o para uno solo.</p>
+  </div>
+  <div class="foto"><img src="img/entrecot.jpg" alt="Entrecot cortado a la brasa con pimiento y setas sobre plato azul" width="800" height="600" loading="lazy"></div>
+</section>
+
+<section class="carta" id="carta">
+  <h2>La carta</h2>
+  <p class="sub">Lo que sale de la brasa y lo que lo acompaña. Menú de temporada: pregunta qué hay esta semana.</p>
+
+  <div class="grupo">
+  <article class="pizarra">
+    <div class="plato"><img src="img/torrezno.jpg" alt="Torrezno glaseado sobre pizarra" width="1100" height="825" loading="lazy"></div>
+    <h3>Para empezar</h3>
+    <ul>
+      <li><strong>Croquetas</strong><em class="edit">9,00</em><span>Cremosas, con su salsa.</span></li>
+      <li><strong>Torrezno</strong><em class="edit">10,50</em><span>Crujiente por fuera, jugoso por dentro.</span></li>
+      <li><strong>Alcachofa con jamón</strong><em class="edit">11,00</em><span>De temporada.</span></li>
+      <li><strong>Tuétano</strong><em class="edit">12,00</em><span>Hueso de tuétano para untar.</span></li>
+    </ul>
+  </article>
+
+  <article class="pizarra estrella">
+    <div class="plato"><img src="img/entrecot.jpg" alt="Entrecot a la brasa" width="800" height="600" loading="lazy"></div>
+    <h3>A la brasa</h3>
+    <ul>
+      <li><strong>Entrecot</strong><em class="edit">22,00</em><span>Con su guarnición de verduras.</span></li>
+      <li><strong>Chuletón de carne madurada</strong><em class="edit">al peso</em><span>Para compartir. Pregunta por la pieza del día.</span></li>
+      <li><strong>Pollo a la brasa</strong><em class="edit">16,00</em><span>Abierto y con su pan.</span></li>
+      <li><strong>Pescado del día</strong><em class="edit">consultar</em><span>Según mercado.</span></li>
+    </ul>
+    <div class="plato sm"><img src="img/pollo.jpg" alt="Pollo abierto a la brasa con pan y limas" width="800" height="862" loading="lazy"></div>
+  </article>
+
+  <article class="pizarra">
+    <div class="plato"><img src="img/burger.jpg" alt="Hamburguesa con queso fundido y patatas" width="800" height="600" loading="lazy"></div>
+    <h3>Burgers y dulce</h3>
+    <ul>
+      <li><strong>Burger Emmy</strong><em class="edit">13,50</em><span>Carne madurada, con patatas.</span></li>
+      <li><strong>Patty melt</strong><em class="edit">13,50</em><span>Con patatas.</span></li>
+      <li><strong>Tarta de queso</strong><em class="edit">6,50</em><span>Para cerrar.</span></li>
+    </ul>
+    <p class="pie">Precio medio por persona: entre 20 y 30 euros.</p>
+  </article>
+  </div>
+  <p class="nota-carta">Alérgenos y vino: pregúntanos al reservar o en la mesa.</p>
+</section>
+
+<section class="reservar" id="reservar">
+  <h2>Reservar es una llamada</h2>
+  <ol class="pasos">
+    <li><b>Elige día y hora</b>Abrimos de jueves a domingo.</li>
+    <li><b>Llama o escribe</b>Por teléfono o por WhatsApp, con cuántos sois.</li>
+    <li><b>Te guardamos la mesa</b>Y te esperamos con la brasa encendida.</li>
+  </ol>
+  <div class="acc">
+    <a class="btn wa" href="https://wa.me/34624071029?text=Hola%2C%20quer%C3%ADa%20reservar%20mesa%20en%20Dos%20i%20Dos%20a%20la%20brasa%20para%20_%20personas%20el%20_%20a%20las%20_">Reservar por WhatsApp</a>
+    <a class="btn" href="tel:+34624071029">Llamar al <span class="edit">624 07 10 29</span></a>
+  </div>
+</section>
+
+<section class="resenas" id="opiniones">
+  <h2>Lo que dicen en Google</h2>
+  <div class="tira">
+    <div class="res"><div class="es" aria-label="5 estrellas">★★★★★</div><q>La carne fue absolutamente impecable, con un auténtico sabor a la parrilla.</q><p>Reseñas de Google</p></div>
+    <div class="res"><div class="es" aria-label="5 estrellas">★★★★★</div><q>Muy buen servicio y buena comida.</q><p>Reseñas de Google</p></div>
+    <div class="res"><div class="es" aria-label="5 estrellas">★★★★★</div><q>Croquetas cremosas, burgers con sabor y producto fresco, hecho al momento.</q><p>Reseñas de Google</p></div>
+  </div>
+</section>
+
+<section class="galeria">
+  <h2>Así llega a la mesa</h2>
+  <div class="mosaico">
+    <figure><img src="img/chuleton.jpg" alt="Chuletón cortado a la brasa" width="1200" height="1200" loading="lazy"></figure>
+    <figure><img src="img/croquetas.jpg" alt="Croquetas sobre pizarra" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/alcachofa.jpg" alt="Alcachofa con jamón sobre pizarra" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/panceta.jpg" alt="Panceta con lima sobre pizarra" width="800" height="600" loading="lazy"></figure>
+    <figure><img src="img/tarta.jpg" alt="Tarta de queso con chocolate" width="738" height="1170" loading="lazy" style="object-position:50% 40%"></figure>
+  </div>
+  <a class="btn brasa" href="https://www.instagram.com/dosidos_____/" target="_blank" rel="noopener">Síguenos en Instagram</a>
+</section>
+
+<section class="donde" id="donde">
+  <div class="tx">
+    <h2>Horario y dónde</h2>
+    <address>Carrer Botigues, 2 (Plaça del Mercat)<br>46800 Xàtiva</address>
+    <a class="tel" href="tel:+34624071029">624 07 10 29</a>
+    <ul id="horas" aria-label="Horario">
+      <li data-dia="1"><span>Lunes</span><span class="edit">Cerrado</span></li>
+      <li data-dia="2"><span>Martes</span><span class="edit">Cerrado</span></li>
+      <li data-dia="3"><span>Miércoles</span><span class="edit">Cerrado</span></li>
+      <li data-dia="4"><span>Jueves</span><span class="edit">13:00 a 00:00</span></li>
+      <li data-dia="5"><span>Viernes</span><span class="edit">13:00 a 01:00</span></li>
+      <li data-dia="6"><span>Sábado</span><span class="edit">13:00 a 01:00</span></li>
+      <li data-dia="0"><span>Domingo</span><span class="edit">13:00 a 17:00</span></li>
+    </ul>
+    <div class="acc">
+      <a class="btn wa" href="https://wa.me/34624071029?text=Hola%2C%20quer%C3%ADa%20reservar%20mesa%20en%20Dos%20i%20Dos%20a%20la%20brasa">Escribir por WhatsApp</a>
+      <a class="btn" href="tel:+34624071029">Llamar</a>
+    </div>
+  </div>
+  <div class="mapa"><div class="mapa" id="mapa" style="background:#f1f1f1;color:#111;min-height:260px"><div class="mapa-ph" style="display:grid;gap:14px;align-content:center;justify-items:start;padding:28px;min-height:260px"><p>El mapa lo sirve Google. Al cargarlo, Google puede guardar cookies en tu navegador.</p><button type="button" id="verMapa" style="padding:.7em 1.2em;border:2px solid #111;border-radius:4px;font:inherit;font-weight:700;cursor:pointer;background:#fff;color:#111;text-decoration:none;display:inline-block">Ver el mapa aquí</button><a href="https://www.google.com/maps/search/?api=1&query=Carrer%20Botigues%202%2C%2046800%20X%C3%A0tiva" target="_blank" rel="noopener" style="padding:.7em 1.2em;border:2px solid #111;border-radius:4px;font:inherit;font-weight:700;cursor:pointer;background:#fff;color:#111;text-decoration:none;display:inline-block">Abrir en Google Maps</a></div></div></div>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#top">Dos i Dos</a>
+  <div class="rr"><a href="https://www.instagram.com/dosidos_____/" target="_blank" rel="noopener">Instagram</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a><a href="/cookies/">Cookies</a></div>
+  <small>Dos i Dos a la brasa · Carrer Botigues 2, Xàtiva</small>
+</footer>
+
+<section class="dueno" aria-label="Para el dueño">
+  <span class="aviso">Esta franja no aparece en la web publicada</span>
+  <h2>Por qué una web propia para Dos i Dos</h2>
+  <ul>
+    <li>Hoy solo tenéis Instagram, con la carta en fotos. En la web la carta se lee de un vistazo, con precios y el menú de temporada al día.</li>
+    <li>Reservas directas por teléfono o WhatsApp desde el móvil, sin intermediarios ni comisiones.</li>
+    <li>Salir mejor en Google y Maps cuando buscan "asador en Xàtiva" o "carne a la brasa en Xàtiva".</li>
+    <li>Vuestro 4,7 con 431 reseñas, presentado con imagen profesional, y el horario correcto siempre visible (Google lo tiene dudoso).</li>
+  </ul>
+  <button class="btn" id="btn-editables" type="button">Resaltar datos a confirmar</button>
+</section>
+
+<div class="barra">
+  <a class="btn linea" href="tel:+34624071029">Llamar</a>
+  <a class="btn wa" href="https://wa.me/34624071029?text=Hola%2C%20quer%C3%ADa%20reservar%20mesa%20en%20Dos%20i%20Dos%20a%20la%20brasa">Reservar por WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var dias=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var dn=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  // abre, cierra en minutos (cierra puede pasar de 1440 = madrugada del día siguiente)
+  var H={0:[13*60,17*60],1:null,2:null,3:null,4:[13*60,24*60],5:[13*60,25*60],6:[13*60,25*60]};
+  var ahora=null;
+  try{
+    var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+    var o={};p.forEach(function(x){o[x.type]=x.value});
+    ahora={dia:dias.indexOf(o.weekday),min:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)};
+  }catch(e){ahora=null}
+  var txt=document.getElementById("estado-ahora");
+  function hm(m){m=m%1440;var h=Math.floor(m/60),mm=m%60;return h+":"+(mm<10?"0":"")+mm}
+  function pon(c,t){txt.className="estado "+c;txt.textContent=t}
+  if(ahora&&ahora.dia>=0){
+    var li=document.querySelector('#horas li[data-dia="'+ahora.dia+'"]');
+    if(li)li.classList.add("hoy");
+    var d=ahora.dia,m=ahora.min,ayer=H[(d+6)%7],hoy=H[d];
+    if(ayer&&ayer[1]>1440&&m<ayer[1]-1440){pon("abierto","Abierto ahora · cerramos a las "+hm(ayer[1]))}
+    else if(hoy&&m>=hoy[0]&&m<hoy[1]){pon("abierto","Abierto ahora · cerramos a las "+hm(hoy[1]))}
+    else if(hoy&&m<hoy[0]){pon("cerrado","Cerrado · abrimos hoy a las "+hm(hoy[0]))}
+    else{
+      for(var k=1;k<=7;k++){var dd=(d+k)%7;if(H[dd]){pon("cerrado","Cerrado · abrimos "+(k===1?'mañana':'el '+dn[dd])+' a las '+hm(H[dd][0]));break}}
+    }
+  }else{txt.textContent="Consulta el horario"}
+  var b=document.getElementById("btn-editables");
+  if(b)b.addEventListener("click",function(){document.body.classList.toggle("ver-editables")});
+})();
+</script>
+<script>document.getElementById("verMapa").addEventListener("click",function(){document.getElementById("mapa").innerHTML='<iframe title="Mapa" src="https://maps.google.com/maps?q=Carrer%20Botigues%202%2C%2046800%20X%C3%A0tiva&amp;output=embed"></iframe>'});</script>
+</body>
+</html>
