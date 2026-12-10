@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dos-i-dos-xativa.vercel.app/sitemap.xml
